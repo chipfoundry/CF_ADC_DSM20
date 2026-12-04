@@ -5,7 +5,6 @@ DIVIDERCHAR "/" ;
 PROPERTYDEFINITIONS
   MACRO icVersionStamp STRING ;
   MACRO originalViewName STRING ;
-  MACRO gec3Foreign STRING ;
   MACRO maskLayoutSubType STRING ;
 END PROPERTYDEFINITIONS
 
@@ -2916,7 +2915,6 @@ MACRO CF_ADC_DSM20_core
   END
   PROPERTY icVersionStamp "b.exe" ;
   PROPERTY originalViewName "layout" ;
-  PROPERTY gec3Foreign "s8mod_psoc3_top 0.005 0 N" ;
   PROPERTY maskLayoutSubType "abstract" ;
 END CF_ADC_DSM20_core
 
