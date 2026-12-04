@@ -198,7 +198,7 @@ Full pin list, directions, and widths: see the Pin Description in the package
 - Modulator IR drop to `vpwr` / `vgnd` must be under 10 Ω. Give the modulator dedicated power and ground connections.
 - Keep `dout[7:0]` (continuously switching) away from analog routes. Load under 300 fF.
 - No routing over the block on M1, M2, or M3. M4 / M5 over the block is allowed only in the right-edge section over digital logic, with M3 shielding underneath.
-- `vpwr_cp` is the charge-pump supply. The pump is not part of this package. The charge-pump clock rule applies only when a boost pump supplies `vpwr_cp`. Pump-free operation is not characterized (see open items).
+- `vpwr_cp` is the charge-pump supply. The pump is not part of this package. The charge-pump clock rule applies only when a boost pump supplies `vpwr_cp`. Pump-free operation is not characterized (see open issues).
 - The decimator is not part of this package.
 
 ## Limitations
@@ -208,10 +208,10 @@ Full pin list, directions, and widths: see the Pin Description in the package
 - Trim, capacitor, chop, bandwidth, and decimation behavior are not modeled in the behavioral model.
 - Single-ended operation is supported by tying the unused input to VGND.
 
-## Open Items Before Release
+## Open Issues
 
-These items must be resolved before this datasheet is released. Remove this
-section from the customer version.
+Items under review for this preliminary datasheet. Each will be resolved
+or removed in a later revision.
 
 1. **Charge pump: to be released.** The source uses the s8pump boost pump, which has no public CF cell. The pump voltage and current spec will be released in a later revision. Pump-free operation is not characterized, because the IDD figures include the pump. If a boost pump is used, the pump rule limits `clk` to 3 MHz, below the 3.072 MHz basis of the rate table and the "3 MHz clock" IDD row.
 
