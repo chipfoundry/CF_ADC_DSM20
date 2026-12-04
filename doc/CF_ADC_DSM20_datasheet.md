@@ -2,7 +2,7 @@
 
 > Delta-sigma modulator ADC, 12 to 20 bit with external decimation
 
-**Status:** Preliminary. Not approved for customer release.
+**Status:** Preliminary.
 **Process:** SkyWater 130 nm
 **Cell:** `CF_ADC_DSM20`, 962.27 × 621.385 µm (15 µm halo around analog leaf `CF_ADC_DSM20_core`, 932.27 × 591.385 µm)
 **Shuttle status:** Not yet shuttle-proven.
@@ -34,12 +34,11 @@ The analog supplies, references, and differential inputs are signal ports.
 
 | Parameter | Min | Max | Unit | Notes |
 |---|---:|---:|---|---|
-| External input supply (`vpwr_ext`, level shifters) | 1.65 | 5.5 | V | BROS operating condition |
+| External input supply (`vpwr_ext`, level shifters) | 1.65 | 5.5 | V | |
 | Core LV supply (`vpwr`; the wrap ties the analog and digital core supplies to it) | 1.6 | 1.95 | V | 1.8 V nominal |
 | Operating temperature | −40 | 100 | °C | Industrial. Characterized over this range only |
-| Automotive temperature | −40 | 150 | °C | Simulation only. Not characterized |
 | Reference current `iin` / `iinc` | 2.25 | 2.5 | µA | 2.4 µA nominal |
-| Modulator clock `clk` | — | 6.144 | MHz | Source clock speed (AC.12, ss corner, 12/8-bit mode). Lower limit not in source. With a boost pump, the pump rule below applies |
+| Modulator clock `clk` | — | 6.144 | MHz | Maximum at ss corner, 12/8-bit mode. Lower limit not specified. With a boost pump, the pump rule below applies |
 | Charge-pump clock | 4 | 12 | MHz | Exclusive limits. Pump clock = 4 × modulator clock |
 | Clock transition time | — | 1 | ns | Clock input |
 | Digital input transition time | — | 5 | ns | All digital inputs except clock |
@@ -67,7 +66,7 @@ above applies.
 
 | Resolution | Output rate | Modulator clock | OSR | Notes |
 |---|---:|---:|---:|---|
-| 16 bit | 48 ksps | 3.072 MHz | 64 | Audio reference case from the source |
+| 16 bit | 48 ksps | 3.072 MHz | 64 | Audio reference case |
 | 12 bit | up to 192 ksps | 3.072 MHz | 16 | Same clock as 16 bit. 192 ksps = 3.072 MHz / 16. Above the 3 MHz pump-rule ceiling if a boost pump is used |
 | 20 bit | 100 sps | Not stated | — | Use more decimation at lower output rates |
 
@@ -106,7 +105,7 @@ Column key:
 | INL, 8-bit mode | ±1 | 0.10 to 0.50 | — | LSB | Histogram method |
 | DNL, 8-bit mode | ±1 | 0.10 to 0.37 | — | LSB | Histogram method |
 
-Characterized INL and DNL values are shown as magnitudes. The source ranges are all positive. The offset range is signed.
+Characterized INL and DNL values are shown as magnitudes. The offset range is signed.
 
 Absolute gain error is ±0.2% before calibration. After decimator calibration it
 is ±0.1%, excluding reference accuracy.
@@ -131,9 +130,9 @@ is ±0.1%, excluding reference accuracy.
 | ENOB, 12-bit internal (derived) | — | 11.1 to 11.5 | — | bits | Derived from SNDR |
 | ENOB, 8-bit internal (derived) | — | 7.3 to 7.7 | — | bits | Derived from SNDR |
 
-INL and DNL are not simulated. The source keeps distortion below the 16-bit
-limit (~98 dB) instead, which is why the 16-bit INL and DNL rows are
-characterized only.
+INL and DNL are not simulated. Distortion is kept below the 16-bit limit
+(~98 dB) instead, which is why the 16-bit INL and DNL rows are characterized
+only.
 
 ### Supply Current
 
@@ -207,7 +206,6 @@ Full pin list, directions, and widths: see the Pin Description in the package
 - Functional simulation uses the ideal behavioral model in `verify/beh_model/`. It is not a silicon model and not SPICE.
 - Liberty timing is not included in this package. P&R uses the wrap LEF.
 - Trim, capacitor, chop, bandwidth, and decimation behavior are not modeled in the behavioral model.
-- Automotive temperature range is not characterized.
 - Single-ended operation is supported by tying the unused input to VGND.
 
 ## Open Items Before Release
@@ -221,4 +219,4 @@ section from the customer version.
 
 | Version | Date | Notes |
 |---|---|---|
-| Draft 0.1 | 2026-12-03 | First draft from characterization source. Not released |
+| Draft 0.1 | 2026-12-03 | First draft. |
