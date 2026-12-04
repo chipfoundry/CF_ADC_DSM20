@@ -190,6 +190,10 @@ This macro is the catalog delta-sigma modulator ADC. No Liberty timing file
 ships with this package. This README does not invent PVT tables. The ideal
 model samples `INP` onto `dout[0]`. It does not perform 12-to-20-bit conversion.
 
+Customer-facing electrical specifications are in
+[`doc/CF_ADC_DSM20_datasheet.md`](doc/CF_ADC_DSM20_datasheet.md). This README
+is the integration and pin reference.
+
 ## Timing Diagram
 
 The ideal model in `verify/beh_model/` is the functional timing reference for
