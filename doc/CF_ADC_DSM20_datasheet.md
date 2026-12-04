@@ -213,7 +213,7 @@ Full pin list, directions, and widths: see the Pin Description in the package
 Items under review for this preliminary datasheet. Each will be resolved
 or removed in a later revision.
 
-1. **Charge pump: to be released.** The source uses the s8pump boost pump, which has no public CF cell. The pump voltage and current spec will be released in a later revision. Pump-free operation is not characterized, because the IDD figures include the pump. If a boost pump is used, the pump rule limits `clk` to 3 MHz, below the 3.072 MHz basis of the rate table and the "3 MHz clock" IDD row.
+1. **Charge pump: to be released.** A boost pump is not offered as a CF cell. The pump voltage and current spec will be released in a later revision. Pump-free operation is not characterized, because the IDD figures include the pump. If a boost pump is used, the pump rule limits `clk` to 3 MHz, below the 3.072 MHz basis of the rate table and the "3 MHz clock" IDD row.
 
 ## Revision History
 
