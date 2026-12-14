@@ -1357,8 +1357,7 @@ MACRO CF_ADC_DSM20
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 955.37 488.97 962.27 531.195 ;
-        RECT 955.37 487.965 962.27 488.97 ;
+        RECT 955.37 508.635 962.27 511.535 ;
     END
   END vgnde
   PIN vpwr_ext
@@ -1374,7 +1373,7 @@ MACRO CF_ADC_DSM20
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 955.37 324.72 962.27 329.135 ;
+        RECT 955.37 325.48 962.27 328.38 ;
     END
   END vpwr_cp
   PIN vpwr_cp_dc
@@ -1462,7 +1461,7 @@ MACRO CF_ADC_DSM20
     USE SIGNAL ;
     PORT
       LAYER met2 ;
-        RECT 955.37 575.185 962.27 581.185 ;
+        RECT 955.37 576.735 962.27 579.635 ;
     END
   END vpwrd_int
   PIN vpwr_int
